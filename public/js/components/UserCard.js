@@ -1,7 +1,7 @@
 // UserCard.js - User profile display at bottom of sidebar (Guest / Signed-in)
-window.GUNi = window.GUNi || {};
+window.RCPIT = window.RCPIT || {};
 
-window.GUNi.UserCard = function UserCard({ user, t }) {
+window.RCPIT.UserCard = function UserCard({ user, t }) {
     const isLoggedIn = !!(user && (user.name || user.username));
     const displayName = isLoggedIn ? (user.name || user.username) : (t?.guest || 'Guest');
     const displayEmail = isLoggedIn ? (user.email || user.username) : '';

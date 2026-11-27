@@ -1,11 +1,12 @@
 {
-  "name": "ganpat-university-chatbot",
+  "name": "rcpit-chatbot",
   "version": "2.0.0",
   "private": true,
-  "description": "Ganpat University RAG chatbot - static frontend + Node.js serverless API for Vercel",
+  "description": "R. C. Patel Institute of Technology (RCPIT), Shirpur AI RAG chatbot - static frontend + Node.js serverless API",
   "scripts": {
     "dev": "node --env-file-if-exists=.env dev-server.js",
-    "start": "node --env-file-if-exists=.env dev-server.js",
+    "start": "node --env-file-if-exists=.env server.js",
+    "cluster": "node --env-file-if-exists=.env server.js",
     "ingest": "node --env-file-if-exists=.env scripts/ingest.js"
   },
   "engines": {

@@ -1,7 +1,7 @@
 // ChatHeader.js - Top header with mobile menu trigger, status pulse and language selector
-window.GUNi = window.GUNi || {};
+window.RCPIT = window.RCPIT || {};
 
-window.GUNi.ChatHeader = function ChatHeader({ onToggleSidebar, currentLanguage, onLanguageChange, t }) {
+window.RCPIT.ChatHeader = function ChatHeader({ onToggleSidebar, currentLanguage, onLanguageChange, t }) {
     return (
         <header className="chat-header">
             <div className="header-left">
@@ -18,12 +18,12 @@ window.GUNi.ChatHeader = function ChatHeader({ onToggleSidebar, currentLanguage,
                 <div className="header-badge">
                     <span className="status-pulse-dot"></span>
                     <span className="header-badge-text" id="ui-header-title">
-                        {t?.title || 'GUNi Assistant'}
+                        {t?.title || 'RCPIT Assistant'}
                     </span>
                 </div>
             </div>
             <div className="header-right">
-                <window.GUNi.LanguageToggle
+                <window.RCPIT.LanguageToggle
                     currentLanguage={currentLanguage}
                     onLanguageChange={onLanguageChange}
                 />

@@ -1,7 +1,7 @@
 // BackgroundCanvas.js - Ambient animated background with glowing orbs and subtle grid
-window.GUNi = window.GUNi || {};
+window.RCPIT = window.RCPIT || {};
 
-window.GUNi.BackgroundCanvas = function BackgroundCanvas() {
+window.RCPIT.BackgroundCanvas = function BackgroundCanvas() {
     return (
         <div className="bg-canvas" aria-hidden="true">
             <div className="bg-grid"></div>

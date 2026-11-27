@@ -1,9 +1,9 @@
 // ChatBody.js - Scrollable chat container with welcome view or conversation history
-window.GUNi = window.GUNi || {};
+window.RCPIT = window.RCPIT || {};
 
 const { useEffect, useRef } = React;
 
-window.GUNi.ChatBody = function ChatBody({
+window.RCPIT.ChatBody = function ChatBody({
     messages,
     isTyping,
     t,
@@ -42,19 +42,20 @@ window.GUNi.ChatBody = function ChatBody({
         prevMessagesLength.current = messages.length;
     }, [messages, isTyping]);
 
-    const hasMessages = messages && messages.length > 0;
+    const safeMessages = Array.isArray(messages) ? messages : [];
+    const hasMessages = safeMessages.length > 0;
     const lastAssistantIdx = hasMessages
-        ? messages.map((m) => m.sender).lastIndexOf('assistant')
+        ? safeMessages.map((m) => m ? m.sender : '').lastIndexOf('assistant')
         : -1;
 
     return (
         <div className="chat-body" id="chat-body" ref={chatBodyRef}>
             {!hasMessages ? (
-                <window.GUNi.WelcomeCard t={t} onSelectChip={onSelectChip} />
+                <window.RCPIT.WelcomeCard t={t} onSelectChip={onSelectChip} />
             ) : (
                 <>
-                    {messages.map((msg, idx) => (
-                        <window.GUNi.MessageRow
+                    {safeMessages.map((msg, idx) => (
+                        <window.RCPIT.MessageRow
                             key={msg.id || idx}
                             index={idx}
                             message={msg}
@@ -67,7 +68,7 @@ window.GUNi.ChatBody = function ChatBody({
                             t={t}
                         />
                     ))}
-                    {isTyping && <window.GUNi.TypingIndicator />}
+                    {isTyping && <window.RCPIT.TypingIndicator />}
                 </>
             )}
         </div>

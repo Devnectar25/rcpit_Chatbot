@@ -1,11 +1,11 @@
-// LanguageToggle.js - Segmented pill switch for English, Hindi, and Gujarati
-window.GUNi = window.GUNi || {};
+// LanguageToggle.js - Segmented pill switch for English, Hindi, and Marathi
+window.RCPIT = window.RCPIT || {};
 
-window.GUNi.LanguageToggle = function LanguageToggle({ currentLanguage, onLanguageChange }) {
+window.RCPIT.LanguageToggle = function LanguageToggle({ currentLanguage, onLanguageChange }) {
     const languages = [
         { code: 'en', full: 'English', short: 'EN', title: 'Switch to English' },
         { code: 'hi', full: 'हिन्दी', short: 'HI', title: 'हिन्दी में बदलें' },
-        { code: 'gu', full: 'ગુજરાતી', short: 'GU', title: 'ગુજરાતીમાં બદલો' }
+        { code: 'mr', full: 'मराठी', short: 'MR', title: 'मराठीत बदला' }
     ];
 
     return (

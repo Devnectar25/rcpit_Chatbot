@@ -1,7 +1,7 @@
 // Sidebar.js - Main sidebar navigation panel containing brand, chats, user card and resizer handle
-window.GUNi = window.GUNi || {};
+window.RCPIT = window.RCPIT || {};
 
-window.GUNi.Sidebar = function Sidebar({
+window.RCPIT.Sidebar = function Sidebar({
     isOpenMobile,
     onCloseMobile,
     onToggleSidebar,
@@ -23,10 +23,17 @@ window.GUNi.Sidebar = function Sidebar({
                 className={`sidebar-backdrop${isOpenMobile ? ' show' : ''}`}
                 id="sidebar-backdrop"
                 onClick={onCloseMobile}
+                onTouchEnd={(e) => {
+                    e.preventDefault();
+                    onCloseMobile();
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={t?.closeSidebar || "Close sidebar"}
             ></div>
 
             <aside className={`sidebar${isOpenMobile ? ' open' : ''}`} id="sidebar">
-                <window.GUNi.SidebarBrand onToggleSidebar={onToggleSidebar} t={t} />
+                <window.RCPIT.SidebarBrand onToggleSidebar={onToggleSidebar} t={t} />
 
                 <button
                     type="button"
@@ -39,7 +46,7 @@ window.GUNi.Sidebar = function Sidebar({
 
                 <div className="sidebar-label">{t?.recentChats || 'Recent Chats'}</div>
 
-                <window.GUNi.ChatHistoryList
+                <window.RCPIT.ChatHistoryList
                     conversations={conversations}
                     activeId={activeId}
                     onSelect={onSelectChat}
@@ -47,7 +54,7 @@ window.GUNi.Sidebar = function Sidebar({
                     t={t}
                 />
 
-                <window.GUNi.UserCard user={user} onLogout={onLogout} t={t} />
+                <window.RCPIT.UserCard user={user} onLogout={onLogout} t={t} />
 
                 {/* Draggable handle for adjusting sidebar width on desktop */}
                 <div

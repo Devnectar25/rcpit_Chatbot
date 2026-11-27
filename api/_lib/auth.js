@@ -4,7 +4,7 @@ const crypto = require('crypto');
 //   ADMIN_USERNAME, ADMIN_PASSWORD, AUTH_SECRET (long random string)
 //   ADMIN_NAME, ADMIN_EMAIL (optional, shown in the sidebar)
 // The session is a signed cookie, so no database is needed.
-const COOKIE_NAME = 'guni_session';
+const COOKIE_NAME = 'rcpit_session';
 const SESSION_SECONDS = 7 * 24 * 60 * 60;
 
 function isConfigured() {

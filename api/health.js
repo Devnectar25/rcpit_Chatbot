@@ -1,5 +1,6 @@
 const vectorStore = require('./_lib/vectorStore');
 const redisCache = require('./_lib/redisCache');
+const fallbackManager = require('./_lib/fallbackManager');
 
 module.exports = (req, res) => {
   let documents = null;
@@ -9,7 +10,8 @@ module.exports = (req, res) => {
     status: 'OK',
     timestamp: new Date().toISOString(),
     knowledge_base_documents: documents,
-    openrouter_configured: Boolean(process.env.OPENROUTER_API_KEY),
+    gemini_configured: fallbackManager.getGeminiKeys().length > 0,
+    openrouter_configured: fallbackManager.getOpenRouterKeys().length > 0,
     cache: redisCache.getStats()
   });
 };

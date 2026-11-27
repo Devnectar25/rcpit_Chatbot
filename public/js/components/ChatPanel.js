@@ -1,7 +1,7 @@
 // ChatPanel.js - Main right-hand panel wrapping Header, Body and Footer
-window.GUNi = window.GUNi || {};
+window.RCPIT = window.RCPIT || {};
 
-window.GUNi.ChatPanel = function ChatPanel({
+window.RCPIT.ChatPanel = function ChatPanel({
     onToggleSidebar,
     currentLanguage,
     onLanguageChange,
@@ -21,14 +21,14 @@ window.GUNi.ChatPanel = function ChatPanel({
 }) {
     return (
         <main className="chat-panel">
-            <window.GUNi.ChatHeader
+            <window.RCPIT.ChatHeader
                 onToggleSidebar={onToggleSidebar}
                 currentLanguage={currentLanguage}
                 onLanguageChange={onLanguageChange}
                 t={t}
             />
 
-            <window.GUNi.ChatBody
+            <window.RCPIT.ChatBody
                 messages={messages}
                 isTyping={isTyping}
                 t={t}
@@ -40,7 +40,7 @@ window.GUNi.ChatPanel = function ChatPanel({
                 onFeedback={onFeedback}
             />
 
-            <window.GUNi.ChatFooter
+            <window.RCPIT.ChatFooter
                 inputText={inputText}
                 setInputText={setInputText}
                 onSend={onSend}

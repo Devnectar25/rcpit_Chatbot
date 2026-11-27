@@ -1,9 +1,9 @@
 // ChatHistoryList.js - List of recent conversations with view-more limit toggle
-window.GUNi = window.GUNi || {};
+window.RCPIT = window.RCPIT || {};
 
 const { useState } = React;
 
-window.GUNi.ChatHistoryList = function ChatHistoryList({ conversations, activeId, onSelect, onDelete, t }) {
+window.RCPIT.ChatHistoryList = function ChatHistoryList({ conversations, activeId, onSelect, onDelete, t }) {
     const [showAll, setShowAll] = useState(false);
     const RECENT_LIMIT = 6;
 
@@ -27,7 +27,7 @@ window.GUNi.ChatHistoryList = function ChatHistoryList({ conversations, activeId
     return (
         <div className="history-list" id="history-list">
             {itemsToDisplay.map((conv) => (
-                <window.GUNi.ChatHistoryItem
+                <window.RCPIT.ChatHistoryItem
                     key={conv.id}
                     conversation={conv}
                     isActive={conv.id === activeId}
